@@ -51,17 +51,17 @@ const features = [
     },
     {
         icon: Database,
-        title: "SmartExport (SOQL Query IDE)",
+        title: "SmartExport (SOQL Query IDE & Data Export)",
         color: "#10b981",
         description:
-            "Monaco editor with intellisense, multi-tab query workspaces, Composite API chunking for 2,000+ records, and parent relationship CSV flattening.",
+            "Monaco editor with intellisense, multi-tab query workspaces, Composite API chunking for 2,000+ records, and parent relationship CSV data export flattening.",
     },
     {
         icon: ArrowUpFromLine,
-        title: "SmartImport (Data Loader)",
+        title: "SmartImport (Bulk Data Import & Loader)",
         color: "#f59e0b",
         description:
-            "Client-side bulk data loader supporting INSERT, UPDATE, UPSERT, DELETE via SObject Collections API (up to 200/payload) with error logs.",
+            "Client-side bulk data import tool supporting INSERT, UPDATE, UPSERT, DELETE via SObject Collections API (up to 200/payload) with error logs.",
     },
     {
         icon: Network,
@@ -266,10 +266,10 @@ export function SalesforceSmartKitPage() {
                                 Salesforce <span className="text-indigo-500">SmartKit</span>
                             </h1>
                             <p className="text-2xl md:text-3xl text-slate-300 font-medium mb-8">
-                                Ultimate All-in-One Salesforce Toolkit
+                                Next-Gen Salesforce Inspector & Command Center
                             </p>
                             <p className="text-slate-400 text-lg max-w-3xl mx-auto mb-12 leading-relaxed">
-                                Ultimate Salesforce Chrome Extension: Record Inspector, Query Editor, Data Import/Data Export, Org Limits, Code Editor & more...
+                                The ultimate Salesforce Chrome Extension: Record Inspector, SOQL Query Editor, Data Export & Data Import, Org Limits Monitor, Access Analyzer, and Web IDE.
                             </p>
                         </motion.div>
 
@@ -279,7 +279,7 @@ export function SalesforceSmartKitPage() {
                             transition={{ delay: 0.3 }}
                             className="flex flex-wrap items-center justify-center gap-3 mb-12"
                         >
-                            {["Chrome Extension", "Fast & Efficient", "Salesforce Tools", "100% Local & Private"].map((tag) => (
+                            {["Chrome Extension", "Salesforce Inspector", "Data Export & Import", "100% Local & Private"].map((tag) => (
                                 <span key={tag} className="px-5 py-2 rounded-full bg-slate-900/60 border border-slate-800 text-slate-300 text-sm font-semibold flex items-center gap-2">
                                     <CheckCircle2 size={14} className="text-indigo-400" />
                                     {tag}
