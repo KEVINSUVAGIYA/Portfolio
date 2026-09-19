@@ -177,12 +177,13 @@ const accessModes = [
 ];
 
 const shortcuts = [
-    { key: "⌘ + K", action: "Open Command Palette (Search metadata, objects, setup pages)" },
+    { key: "⌘ + K / Ctrl + K", action: "Open Command Palette (Search metadata, objects, setup pages)" },
     { key: "⌘ + Shift + K", action: "Toggle Floating Sidebar Drawer on Salesforce tabs" },
-    { key: "⌘ + Shift + ← / →", action: "Level 1: Cycle 9 Master App Tabs" },
+    { key: "⌘ + Option + Shift + ↑ / ↓", action: "Level 1: Cycle 9 Master App Tool Tabs" },
     { key: "⌘ + Option + Shift + ← / →", action: "Level 2: Cycle Record & Query Sub-Tabs" },
-    { key: "⌘ + S", action: "Save Record Edits in SmartView" },
-    { key: "⌘ + Enter", action: "Execute SOQL Query or Anonymous Apex Script" },
+    { key: "⌘ + S / Ctrl + S", action: "Save Record Edits in SmartView" },
+    { key: "⌘ + Enter / Ctrl + Enter", action: "Execute SOQL Query or Anonymous Apex Script" },
+    { key: "Esc", action: "Hierarchical Dismissal (1st: Close modal, 2nd: Close sidebar)" },
 ];
 
 const steps = [

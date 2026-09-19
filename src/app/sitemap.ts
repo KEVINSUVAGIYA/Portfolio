@@ -24,29 +24,38 @@ export default function sitemap(): MetadataRoute.Sitemap {
         "",
         "/tools",
         "/world",
-        "/products/sipsync/guide",
-        "/products/sipsync/faq",
-        "/products/sipsync/privacy",
-        "/products/heerahisaab/guide",
-        "/products/heerahisaab/faq",
-        "/products/heerahisaab/privacy",
+        "/products/salesforcesmartkit",
         "/products/salesforcesmartkit/guide",
         "/products/salesforcesmartkit/faq",
         "/products/salesforcesmartkit/privacy",
+        "/products/sipsync",
+        "/products/sipsync/guide",
+        "/products/sipsync/faq",
+        "/products/sipsync/privacy",
+        "/products/heerahisaab",
+        "/products/heerahisaab/guide",
+        "/products/heerahisaab/faq",
+        "/products/heerahisaab/privacy",
     ];
 
     // Dynamically inject all products, tools, and playgrounds
-    routes = [
+    routes = Array.from(new Set([
         ...routes,
         ...getDirectories("products"),
         ...getDirectories("tools"),
         ...getDirectories("playground"),
+    ]));
+
+    const mainProducts = [
+        "/products/salesforcesmartkit",
+        "/products/sipsync",
+        "/products/heerahisaab"
     ];
 
     return routes.map((route) => ({
         url: `${SITE_URL}${route}`,
         lastModified: now,
-        changeFrequency: route === "" ? "weekly" : "monthly",
-        priority: route === "" ? 1 : route.includes("/products/") && !route.includes("/", 10) ? 0.8 : 0.5,
+        changeFrequency: route === "" || mainProducts.includes(route) ? "weekly" : "monthly",
+        priority: route === "" ? 1.0 : mainProducts.includes(route) ? 0.9 : route.startsWith("/products/") ? 0.8 : 0.5,
     }));
 }

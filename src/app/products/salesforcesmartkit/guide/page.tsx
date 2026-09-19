@@ -26,7 +26,7 @@ import {
 
 export const metadata: Metadata = {
     title: "Salesforce SmartKit User Guide | Ultimate Admin & Developer Manual",
-    description: "Complete user manual, tool guides, keyboard shortcuts, and setup instructions for Salesforce SmartKit v1.0.13.",
+    description: "Complete user manual, tool guides, keyboard shortcuts, and setup instructions for Salesforce SmartKit v1.0.21.",
 };
 
 export default function SalesforceSmartKitGuidePage() {
@@ -52,7 +52,7 @@ export default function SalesforceSmartKitGuidePage() {
                     Salesforce SmartKit User Guide
                 </h1>
                 <p className="text-xl text-slate-400">
-                    Official Product Manual & Documentation (v1.0.13). Learn how to master all 9 integrated tools and keyboard shortcuts.
+                    Official Product Manual & Documentation (v1.0.21). Learn how to master all 9 integrated tools and keyboard shortcuts.
                 </p>
             </header>
 
@@ -157,7 +157,7 @@ export default function SalesforceSmartKitGuidePage() {
                                     <td className="py-2.5 px-3 text-slate-400">Opens or closes the in-page floating sidebar drawer.</td>
                                 </tr>
                                 <tr>
-                                    <td className="py-2.5 px-3 font-mono font-semibold text-indigo-400">⌘ + Shift + ← / →</td>
+                                    <td className="py-2.5 px-3 font-mono font-semibold text-indigo-400">⌘ + Option + Shift + ↑ / ↓</td>
                                     <td className="py-2.5 px-3 font-medium">Level 1 Master Navigation</td>
                                     <td className="py-2.5 px-3 text-slate-400">App / Sidebar</td>
                                     <td className="py-2.5 px-3 text-slate-400">Cycles sequentially through all 9 master tool tabs.</td>
