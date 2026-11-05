@@ -4,12 +4,12 @@ import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 
 const stats = [
-    { label: "Years Experience", value: "2.5+" },
-    { label: "Certifications", value: "4x" },
-    { label: "Superbadges", value: "38+" },
-    { label: "Trails Completed", value: "48+" },
-    { label: "Trailhead Badges", value: "408+" },
-    { label: "Points", value: "262,625+" },
+    { label: "Years Experience", value: "3+" },
+    { label: "Certifications", value: "5x" },
+    { label: "Superbadges", value: "40+" },
+    { label: "Trails Completed", value: "49+" },
+    { label: "Trailhead Badges", value: "471+" },
+    { label: "Points", value: "286,825+" },
 ];
 
 export const Stats = () => {

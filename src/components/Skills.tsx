@@ -6,8 +6,9 @@ import { SectionHeader } from "./ui/SectionHeader";
 
 const certifications = [
     "Salesforce Certified Platform Developer I",
-    "Salesforce Certified AI Specialist",
+    "Salesforce Certified Platform Administrator",
     "Salesforce Certified Data Cloud Consultant",
+    "Salesforce Certified Agentforce Specialist",
     "Salesforce Certified AI Associate",
 ];
 

@@ -10,35 +10,68 @@ export const Certifications = () => {
     const certifications = [
         {
             id: "cert_pd1",
-            title: "Certified",
+            title: "Salesforce Certified",
             subtitle: "Platform Developer I",
-            icon: <Shield className="text-emerald-400" size={32} />,
-            color: "border-emerald-500/50 bg-emerald-500/10",
-            glow: "shadow-[0_0_30px_-10px_rgba(16,185,129,0.3)]",
+            icon: (
+                <div className="relative">
+                    <Shield className="text-sky-400" size={32} />
+                    <div className="absolute inset-0 blur-sm bg-sky-400/40 rounded-full" />
+                </div>
+            ),
+            color: "border-sky-500/40 bg-sky-500/10 hover:border-sky-400/70",
+            glow: "shadow-[0_0_30px_-10px_rgba(56,189,248,0.35)]",
+        },
+        {
+            id: "cert_admin",
+            title: "Salesforce Certified",
+            subtitle: "Platform Administrator",
+            icon: (
+                <div className="relative">
+                    <Shield className="text-blue-400" size={32} />
+                    <div className="absolute inset-0 blur-sm bg-blue-400/40 rounded-full" />
+                </div>
+            ),
+            color: "border-blue-500/40 bg-blue-500/10 hover:border-blue-400/70",
+            glow: "shadow-[0_0_30px_-10px_rgba(59,130,246,0.35)]",
         },
         {
             id: "cert1",
-            title: "Certified",
+            title: "Salesforce Certified",
             subtitle: "Data Cloud Consultant",
-            icon: <Shield className="text-emerald-400" size={32} />,
-            color: "border-emerald-500/50 bg-emerald-500/10",
-            glow: "shadow-[0_0_30px_-10px_rgba(16,185,129,0.3)]",
+            icon: (
+                <div className="relative">
+                    <Shield className="text-cyan-300" size={32} />
+                    <div className="absolute inset-0 blur-sm bg-cyan-300/40 rounded-full" />
+                </div>
+            ),
+            color: "border-cyan-500/40 bg-cyan-500/10 hover:border-cyan-400/70",
+            glow: "shadow-[0_0_30px_-10px_rgba(6,182,212,0.35)]",
+        },
+        {
+            id: "cert_agentforce",
+            title: "Salesforce Certified",
+            subtitle: "Agentforce Specialist",
+            icon: (
+                <div className="relative">
+                    <Shield className="text-fuchsia-400" size={32} />
+                    <div className="absolute inset-0 blur-sm bg-fuchsia-400/40 rounded-full" />
+                </div>
+            ),
+            color: "border-fuchsia-500/40 bg-fuchsia-500/10 hover:border-fuchsia-400/70",
+            glow: "shadow-[0_0_30px_-10px_rgba(217,70,239,0.35)]",
         },
         {
             id: "cert2",
-            title: "Certified",
+            title: "Salesforce Certified",
             subtitle: "AI Associate",
-            icon: <Shield className="text-emerald-400" size={32} />,
-            color: "border-emerald-500/50 bg-emerald-500/10",
-            glow: "shadow-[0_0_30px_-10px_rgba(16,185,129,0.3)]",
-        },
-        {
-            id: "cert3",
-            title: "Certified",
-            subtitle: "AI Specialist",
-            icon: <Shield className="text-emerald-400" size={32} />,
-            color: "border-emerald-500/50 bg-emerald-500/10",
-            glow: "shadow-[0_0_30px_-10px_rgba(16,185,129,0.3)]",
+            icon: (
+                <div className="relative">
+                    <Shield className="text-violet-400" size={32} />
+                    <div className="absolute inset-0 blur-sm bg-violet-400/40 rounded-full" />
+                </div>
+            ),
+            color: "border-violet-500/40 bg-violet-500/10 hover:border-violet-400/70",
+            glow: "shadow-[0_0_30px_-10px_rgba(167,139,250,0.35)]",
         },
     ];
 
@@ -129,7 +162,9 @@ export const Certifications = () => {
                                         {cert.icon}
                                     </div>
                                     <div className="flex flex-col">
-                                        <span className="text-slate-400 text-xs font-semibold uppercase tracking-wider">{cert.title}</span>
+                                        <div className="flex items-center gap-1.5 text-slate-400 text-xs font-semibold uppercase tracking-wider">
+                                            <span>{cert.title}</span>
+                                        </div>
                                         <span className="text-white font-bold">{cert.subtitle}</span>
                                     </div>
                                 </div>
