@@ -14,7 +14,7 @@ const faqs = [
     },
     {
         q: "How does SmartKit authenticate into my Salesforce org?",
-        a: "SmartKit uses 0ms Session Token Extraction (`sid` cookie). When you log into Salesforce in Chrome, SmartKit securely captures the active session cookie to make authorized REST/Tooling API calls on your behalf. No passwords or OAuth keys are stored.",
+        a: "For API tools, SmartKit uses 0ms Session Token Extraction (`sid` cookie) from your active Salesforce browser session—no OAuth apps or connected apps required. For Smart Org Login, any org credentials you choose to save (usernames, passwords, and optional security tokens) are encrypted locally in chrome.storage.local using Web Crypto AES-GCM 256-bit encryption and SHA-256 username hashing—never sent to external servers.",
     },
     {
         q: "What happens when my Salesforce session expires?",
@@ -22,19 +22,19 @@ const faqs = [
     },
     {
         q: "How do I open the floating sidebar drawer on a Salesforce page?",
-        a: "Press ⌘ + Shift + K (Mac) or Ctrl + Shift + K (Windows), or click the pull-string widget floating on the right edge of any Salesforce screen.",
+        a: "Press ⌘ + Shift + K (Mac) or Ctrl + Shift + K (Windows), or click the pull-string widget floating on the right edge of any Salesforce screen (you can also drag it vertically or adjust its 10%–90% position in the User Menu).",
     },
     {
         q: "How do I switch master tabs using keyboard shortcuts?",
-        a: "Use Level 1 Navigation: ⌘ + Shift + ← or ⌘ + Shift + → (Ctrl + Shift + ← / → on Windows) to cycle sequentially through all 9 master tabs (SmartView ↔ SmartExport ↔ SmartImport ↔ SmartSchema ↔ SmartSecurity ↔ SmartCode ↔ SmartLimits ↔ SmartMatch ↔ SmartMetadata).",
+        a: "Use Level 1 Navigation: ⌘ + Option + Shift + ↑ or ⌘ + Option + Shift + ↓ (Ctrl + Alt + Shift + ↑ / ↓ on Windows) to cycle sequentially through all 9 master tabs (SmartView ↔ SmartExport ↔ SmartImport ↔ SmartSchema ↔ SmartSecurity ↔ SmartCode ↔ SmartLimits ↔ SmartMatch ↔ SmartMetadata).",
     },
     {
         q: "How do I cycle through open record tabs or query sub-tabs?",
-        a: "Use Level 2 Navigation: ⌘ + Option + Shift + ← / → (Ctrl + Alt + Shift + ← / → on Windows). Active sub-tabs automatically scroll into view smoothly.",
+        a: "Use Level 2 Navigation: ⌘ + Option + Shift + ← / → (Ctrl + Alt + Shift + ← / → on Windows). Active sub-tabs automatically scroll into view smoothly. You can also press ⌘ + Option + Shift + N to open a new sub-tab or ⌘ + Option + Shift + C to close the current one.",
     },
     {
         q: "How does the Escape (Esc) key work when multiple windows or modals are open?",
-        a: "SmartKit uses hierarchical Esc key handling: 1st Esc press closes the active open modal overlay (e.g. Keyboard Shortcuts modal, User Menu); 2nd Esc press closes the sidebar drawer.",
+        a: "SmartKit uses hierarchical Esc key handling: 1st Esc press cancels confirmation toasts or closes the active modal overlay (e.g. Keyboard Shortcuts modal, User Menu); 2nd Esc press closes the sidebar drawer.",
     },
     {
         q: "Why does SmartExport flatten relationship queries like SELECT Account.Name FROM Contact?",
@@ -45,8 +45,16 @@ const faqs = [
         a: "No. Fields flagged as updateable: false by Salesforce's API (Formulas, System Dates, Auto-Numbers) are locked permanently in the UI to prevent API DML errors.",
     },
     {
-        q: "How do I switch between connected Salesforce org accounts?",
-        a: "Click your profile picture avatar in the top-right header to open the Multi-Org Account Switcher. Select any active connected org tab to switch contexts instantly in 0 milliseconds.",
+        q: "How do I switch between connected Salesforce org accounts and API versions?",
+        a: "Click your profile picture avatar in the top-right header to open the User Menu (which also shows your installed extension version badge) and Multi-Org Account Switcher. Select any active connected org tab to switch contexts in 0ms, or open Settings to configure the Dynamic API Version (defaults to Latest Auto via daily /services/data/ discovery).",
+    },
+    {
+        q: "How does Smart Org Login work?",
+        a: "Click the Salesforce SmartKit toolbar icon to search saved orgs, organize them into groups, and launch any org in a New Tab, New Window, or Incognito Window in 1 click. On Salesforce login pages, a centered Smart Org Login quick-picker appears automatically, and SmartKit can prompt to save new logins locally with AES-GCM 256-bit encryption.",
+    },
+    {
+        q: "What in-page Lightning tools does SmartKit provide?",
+        a: "On Salesforce pages, SmartKit adds Sidebar QuickView (with native date/datetime pickers and auto-refresh on save), an Instant App Launcher 9-dots spotlight button, 1-click Setup / Edit Object / Edit Page header buttons, customizable Setup Quick Nav tabs after Object Manager, and the Inject API Names overlay.",
     },
 ];
 

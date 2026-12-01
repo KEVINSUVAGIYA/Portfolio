@@ -47,28 +47,28 @@ const features = [
         title: "SmartView (Record Inspector)",
         color: "#f43f5e",
         description:
-            "Multi-tab record sessions with SmartEdit inline editing, picklist search, field filter chips, hover API names/formulas, and Setup links.",
+            "Multi-tab record sessions with SmartEdit inline editing, Compare Records side-by-side diffing, parent hover previews, dual Description/Help Text tooltips, and Object Manager links.",
     },
     {
         icon: Database,
         title: "SmartExport (SOQL Query IDE & Data Export)",
         color: "#10b981",
         description:
-            "Monaco editor with intellisense, multi-tab query workspaces, Composite API chunking for 2,000+ records, and parent relationship CSV data export flattening.",
+            "SOQL-aware Monaco editor with strict grammar & date literal intelligence, 3-way column sorting, Composite API chunking for 2,000+ records, and CSV/Excel flattening.",
     },
     {
         icon: ArrowUpFromLine,
         title: "SmartImport (Bulk Data Import & Loader)",
         color: "#f59e0b",
         description:
-            "Client-side bulk data import tool supporting INSERT, UPDATE, UPSERT, DELETE via SObject Collections API (up to 200/payload) with error logs.",
+            "Client-side bulk data loader supporting INSERT, UPDATE, UPSERT, DELETE via SObject Collections API (up to 200/payload) with True Null Data Integrity and error logs.",
     },
     {
         icon: Network,
         title: "SmartSchema (Metadata Browser)",
         color: "#06b6d4",
         description:
-            "Browse sObjects, custom fields, picklists, and child relationships with cascade delete rules and 1-click SOQL query generation.",
+            "Progressive rendering for 3,500+ sObjects with smart category pills, dual field tooltips, 1-click Child Schema navigation, Object Manager links, and instant SOQL generation.",
     },
     {
         icon: ShieldAlert,
@@ -82,7 +82,7 @@ const features = [
         title: "SmartCode (Web IDE)",
         color: "#6366f1",
         description:
-            "Execute Anonymous Apex with inline compilation error highlighting (line/column), edit Apex/LWC/VF pages, and inspect live Debug Logs.",
+            "Execute Anonymous Apex with inline compilation error highlighting, persistent multi-file Notepad with Undo recovery, edit Apex/LWC/VF, and inspect live Debug Logs.",
     },
     {
         icon: Gauge,
@@ -176,14 +176,47 @@ const accessModes = [
     },
 ];
 
+const inPageTools = [
+    {
+        icon: LockKeyhole,
+        title: "Smart Org Login & Encrypted Vault",
+        color: "#6366f1",
+        description:
+            "1-click login from the Chrome toolbar popup or login page quick-picker. Organize orgs into groups, launch in New Tab, Window, or Incognito, and store credentials locally with AES-GCM 256-bit encryption.",
+    },
+    {
+        icon: PanelRightClose,
+        title: "Sidebar QuickView & Field Staging",
+        color: "#f43f5e",
+        description:
+            "Inspect and stage edits on any Salesforce record page with native date/datetime pickers, 1-click ID copy, auto-load on navigation, and auto-refresh on save.",
+    },
+    {
+        icon: Zap,
+        title: "Instant App Launcher & Header Actions",
+        color: "#0ea5e9",
+        description:
+            "9-dots SmartKit spotlight launcher (<5ms) for Apps and All Items beside Salesforce's App Launcher, plus 1-click Setup, Edit Object, and Edit Page icon buttons.",
+    },
+    {
+        icon: SlidersHorizontal,
+        title: "Setup Quick Nav & API Name Overlay",
+        color: "#10b981",
+        description:
+            "Inject customizable Setup quick-nav tabs (Flows, Users, Profiles) right after Object Manager, drag the pull-string anywhere (10%–90%), and toggle inline [API_Name__c] badges.",
+    },
+];
+
 const shortcuts = [
     { key: "⌘ + K / Ctrl + K", action: "Open Command Palette (Search metadata, objects, setup pages)" },
     { key: "⌘ + Shift + K", action: "Toggle Floating Sidebar Drawer on Salesforce tabs" },
     { key: "⌘ + Option + Shift + ↑ / ↓", action: "Level 1: Cycle 9 Master App Tool Tabs" },
     { key: "⌘ + Option + Shift + ← / →", action: "Level 2: Cycle Record & Query Sub-Tabs" },
-    { key: "⌘ + S / Ctrl + S", action: "Save Record Edits in SmartView" },
+    { key: "⌘ + Option + Shift + N / C", action: "Open New Sub-Tab or Close Active Sub-Tab" },
+    { key: "⌘ + S / Ctrl + S", action: "Save Record Edits (SmartView) or Run/Save (SmartCode)" },
     { key: "⌘ + Enter / Ctrl + Enter", action: "Execute SOQL Query or Anonymous Apex Script" },
-    { key: "Esc", action: "Hierarchical Dismissal (1st: Close modal, 2nd: Close sidebar)" },
+    { key: "Double-Click", action: "Inline Edit Cell, Rename Tab, or Select Header Field" },
+    { key: "Esc", action: "Hierarchical Dismissal (Toast → Modal → Sidebar)" },
 ];
 
 const steps = [
@@ -417,6 +450,43 @@ export function SalesforceSmartKitPage() {
                                         </p>
                                     </div>
                                 </TiltCard>
+                            </motion.div>
+                        ))}
+                    </div>
+                </section>
+
+                {/* In-Page Tools & Smart Org Login */}
+                <section id="in-page-tools" className="mb-32">
+                    <SectionHeader title="In-Page Lightning Tools & Smart Org Login" watermark="WORKFLOW" />
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        {inPageTools.map((tool, idx) => (
+                            <motion.div
+                                key={tool.title}
+                                initial={{ opacity: 0, y: 24 }}
+                                whileInView={{ opacity: 1, y: 0 }}
+                                viewport={{ once: true }}
+                                transition={{ delay: idx * 0.08 }}
+                            >
+                                <div className="h-full p-8 rounded-3xl bg-slate-900/40 border border-slate-800/60 hover:border-indigo-500/30 transition-all backdrop-blur-sm shadow-xl flex items-start gap-5">
+                                    <div
+                                        className="w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 border"
+                                        style={{
+                                            backgroundColor: `${tool.color}15`,
+                                            borderColor: `${tool.color}30`,
+                                        }}
+                                    >
+                                        <tool.icon size={24} style={{ color: tool.color }} />
+                                    </div>
+                                    <div>
+                                        <h3 className="text-lg font-bold text-white mb-2">
+                                            {tool.title}
+                                        </h3>
+                                        <p className="text-slate-400 text-sm leading-relaxed">
+                                            {tool.description}
+                                        </p>
+                                    </div>
+                                </div>
                             </motion.div>
                         ))}
                     </div>

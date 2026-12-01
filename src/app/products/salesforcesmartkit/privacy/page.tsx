@@ -51,7 +51,7 @@ export default function SalesforceSmartKitPrivacyPage() {
                     </h1>
                 </div>
                 <p className="text-slate-500 text-sm mt-2">
-                    Effective Date: August 2026 · Version 1.0.13
+                    Effective Date: December 2026 · Version 1.0.26
                 </p>
             </div>
 
@@ -88,8 +88,12 @@ export default function SalesforceSmartKitPrivacyPage() {
                                     <td className="py-3 px-4">To make API calls on your behalf, the extension reads your active Salesforce Session ID from your browser. This is stored exclusively in `chrome.storage.local` and only sent directly to Salesforce's official API endpoints.</td>
                                 </tr>
                                 <tr className="border-b border-slate-800">
-                                    <td className="py-3 px-4">UI Preferences & Draft SOQL</td>
-                                    <td className="py-3 px-4">The extension uses `chrome.storage.local` to save your active Tab selection, theme, and draft SOQL queries. This data never leaves your local machine.</td>
+                                    <td className="py-3 px-4">UI Preferences, Notes &amp; Draft SOQL</td>
+                                    <td className="py-3 px-4">The extension uses <code className="text-indigo-400 text-xs">chrome.storage.local</code> to save your active Tab selection, theme, Quick Nav presets, SmartCode scratchpad notes, and draft SOQL queries. This data never leaves your local machine.</td>
+                                </tr>
+                                <tr className="border-b border-slate-800">
+                                    <td className="py-3 px-4">Smart Org Login Credentials (Optional)</td>
+                                    <td className="py-3 px-4">Any org credentials you choose to save (usernames, passwords, and optional security tokens) are encrypted locally in <code className="text-indigo-400 text-xs">chrome.storage.local</code> using Web Crypto <strong>AES-GCM 256-bit</strong> encryption and <strong>SHA-256</strong> username hashing—never sent to external servers.</td>
                                 </tr>
                             </tbody>
                         </table>
@@ -124,8 +128,8 @@ export default function SalesforceSmartKitPrivacyPage() {
                                     <td className="py-3 px-4">Required to save your settings and draft SOQL queries locally.</td>
                                 </tr>
                                 <tr className="border-b border-slate-800">
-                                    <td className="py-3 px-4"><code className="text-indigo-400 text-xs">scripting & activeTab</code></td>
-                                    <td className="py-3 px-4">Required to inject the floating "SmartKit" button and the "Show API Names" red text directly into the Salesforce web page you are viewing.</td>
+                                    <td className="py-3 px-4"><code className="text-indigo-400 text-xs">scripting &amp; activeTab</code></td>
+                                    <td className="py-3 px-4">Required to inject the floating SmartKit pull-string drawer, Sidebar QuickView, Setup Quick Nav tabs, Instant App Launcher, Smart Org Login quick-picker, and API Names overlay directly into the Salesforce web page you are viewing.</td>
                                 </tr>
                             </tbody>
                         </table>
